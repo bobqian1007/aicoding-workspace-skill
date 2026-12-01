@@ -7,6 +7,11 @@ description: Create or initialize a multi-repository AI coding workspace control
 
 Create a workspace that gives coding agents enough domain context to develop, operate, and answer day-to-day business questions without mixing durable knowledge with temporary artifacts.
 
+## Operations
+
+- `init` is the default for a request to create or initialize a workspace. Accept a target directory, domain facts, and repository inventory. Follow the setup stages below, including OpenSpec initialization and the applicable completion checks, then report what was created, reused, or blocked.
+- `check` inspects an existing target. Use the [completion checks](#verify-completion) as read-only inspection steps. Inspect the Git root and baseline, existing worktree registrations, knowledge and inventory files, OpenSpec root and configuration, and skill discovery. Report missing prerequisites and finish. Defer file creation, installation, repository materialization, and worktree creation to an authorized init or delivery request.
+
 ## Establish the workspace contract
 
 Before creating files, obtain these required facts from the user:
